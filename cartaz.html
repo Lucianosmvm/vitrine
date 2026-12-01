@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartaz</title>
+<link rel="icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+  @page { size: A3 landscape; margin: 0; }
+  :root{--cor:#1e63d6;--cor-esc:#174da6;--cor-clara:#e3ecfb;--cor-borda:#d2e0f7;--fonte-titulo:system-ui,sans-serif;--fonte-texto:system-ui,sans-serif}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#111;font-family:var(--fonte-texto)}
+  #palco{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  #cartaz{
+    width:1920px;height:1080px;flex:0 0 auto;transform-origin:center;position:relative;
+    background:linear-gradient(135deg,var(--cor) 0%,var(--cor-esc) 100%);background-size:cover;background-position:center;
+    color:#fff;display:flex;flex-direction:column;padding:28px 40px 26px;gap:18px;
+  }
+  #cartaz.com-banner::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.55))}
+  #cartaz > *{position:relative}
+  .cab{display:flex;align-items:center;gap:30px;height:130px;flex:0 0 auto}
+  .cab .logo{max-height:130px;max-width:520px;object-fit:contain}
+  .cab .nome{font-family:var(--fonte-titulo);font-size:72px;font-weight:800;line-height:1;margin:0}
+  .cab .slogan{font-size:22px;opacity:.9;margin-top:6px}
+  .cab .qr{display:flex;align-items:center;gap:14px;background:#fff;color:var(--cor-esc);border-radius:20px;padding:10px 18px 10px 10px;font-weight:800;font-size:22px;line-height:1.15;margin-left:auto}
+  .cab .qr svg{width:110px;height:110px;display:block}
+  .cab .qr small{display:block;font-size:15px;color:#666;font-weight:600;margin-top:4px}
+  .cab .chamada{font-family:var(--fonte-titulo);text-align:right;font-weight:900;font-size:52px;line-height:1;max-width:520px}
+  .faixa{background:#fff;color:#222;border-radius:28px;padding:14px 22px 16px;display:flex;flex-direction:column;min-height:0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .faixa h2{font-family:var(--fonte-titulo);margin:0 0 8px;font-size:40px;font-weight:900;color:var(--cor-esc);display:flex;align-items:center;gap:14px;flex:0 0 auto}
+  .faixa h2::after{content:"";flex:1;height:4px;border-radius:4px;background:var(--cor-borda)}
+  .itens{display:grid;gap:12px 14px;flex:1;min-height:0}
+  .it{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;min-height:0;min-width:0;position:relative}
+  .it .foto{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+  .it .foto img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px}
+  .it .foto .sem{font-size:70px}
+  .it .nome{font-family:var(--fonte-titulo);font-weight:800;font-size:22px;line-height:1.1;margin-top:6px}
+  .it .desc{font-size:15px;color:#777;line-height:1.15;max-height:2.3em;overflow:hidden}
+  .it .antigo{font-size:17px;color:#888;text-decoration:line-through;margin-top:4px}
+  .it .preco{margin-top:4px;background:var(--cor);color:#fff;font-weight:900;font-size:30px;padding:2px 16px;border-radius:999px;white-space:nowrap}
+  .it .preco small{font-size:.6em;margin-right:3px}
+  .it .promo{position:absolute;top:0;right:8%;background:#ffd400;color:#222;font-weight:900;font-size:18px;padding:3px 10px;border-radius:999px;transform:rotate(8deg)}
+  .rod{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:13px;letter-spacing:.2em;opacity:.85}
+  .vazio{background:#fff;color:#555;border-radius:28px;flex:1;display:flex;align-items:center;justify-content:center;font-size:30px;text-align:center;padding:40px}
+
+  .ctl{position:fixed;top:10px;right:10px;display:flex;gap:8px;z-index:5}
+  .ctl button,.ctl a{background:#fff;color:#222;border:none;border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+  body.tv .ctl{display:none}
+  @media print{
+    .ctl{display:none} html,body{background:none}
+    #palco{position:static;display:block}
+    #cartaz{transform:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+  <div class="ctl">
+    <a href="./">← Catálogo</a>
+    <button onclick="telaCheia()">⛶ Tela cheia</button>
+    <button onclick="window.print()">🖨️ Imprimir / PDF</button>
+  </div>
+  <div id="palco"><div id="cartaz"></div></div>
+
+<script src="js/qrcode.js?v=1"></script>
+<script src="js/comum.js?v=1"></script>
+<script>
+(function () {
+  const V = window.Vitrine, { esc, temPreco } = V;
+  const $c = document.getElementById("cartaz");
+  const num = v => Number(v).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  function qrSvg() {
+    const url = location.origin + location.pathname.replace(/[^/]*$/, "");
+    const q = qrcode(0, "M"); q.addData(url); q.make();
+    return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+  }
+  const layout = n => { const linhas = n <= 9 ? 1 : n <= 18 ? 2 : 3; return { linhas, cols: Math.max(1, Math.ceil(n / linhas)) }; };
+
+  function faixa(d, titulo, itens) {
+    const { cols, linhas } = layout(itens.length), precos = d.loja.mostrarPrecos !== false;
+    return `<section class="faixa" style="flex:${linhas}">
+      ${titulo ? `<h2>${esc(titulo)}</h2>` : ""}
+      <div class="itens" style="grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(${linhas},1fr)">
+        ${itens.map(p => {
+          const promo = precos && temPreco(p.preco) && temPreco(p.precoAntigo) && p.precoAntigo > p.preco;
+          return `<div class="it">
+            ${promo ? `<span class="promo">-${Math.round((1 - p.preco / p.precoAntigo) * 100)}%</span>` : ""}
+            <div class="foto">${p.imagem ? `<img src="${esc(p.imagem)}" alt="">` : `<span class="sem">${V.iconeCategoria(d, p.categoria)}</span>`}</div>
+            <div class="nome">${esc(p.nome)}</div>
+            ${p.descricao && cols <= 7 ? `<div class="desc">${esc(p.descricao)}</div>` : ""}
+            ${promo ? `<div class="antigo">R$ ${num(p.precoAntigo)}</div>` : ""}
+            ${precos && temPreco(p.preco) ? `<div class="preco"><small>R$</small>${num(p.preco)}</div>` : ""}
+          </div>`;
+        }).join("")}
+      </div></section>`;
+  }
+
+  function montar(d) {
+    V.aplicarTema(d.loja); V.aplicarIdentidade(d.loja, "Cartaz");
+    const l = d.loja, cz = l.cartaz || {};
+    if (l.banner) { $c.style.backgroundImage = `url("${l.banner}")`; $c.classList.add("com-banner"); }
+    const disp = d.produtos.filter(p => !p.esgotado);
+    // Mantém a ordem das categorias do catálogo
+    const ordem = V.ordenarCategorias(d, disp);
+    disp.sort((a, b) => ordem.indexOf(a.categoria) - ordem.indexOf(b.categoria));
+    const l1 = disp.filter(p => String(p.cartaz ?? "1") === "1");
+    const l2 = disp.filter(p => String(p.cartaz) === "2");
+    const faixas = [];
+    if (l1.length) faixas.push(faixa(d, cz.titulo1, l1));
+    if (l2.length) faixas.push(faixa(d, cz.titulo2, l2));
+    $c.innerHTML = `<header class="cab">
+        ${l.logo ? `<img class="logo" src="${esc(l.logo)}" alt="">` : `<div><h1 class="nome">${esc(l.nome || "Minha Loja")}</h1>${l.slogan ? `<div class="slogan">${esc(l.slogan)}</div>` : ""}</div>`}
+        <div class="qr">${qrSvg()}<div>Veja o catálogo<br>no celular 📱<small>Aponte a câmera</small></div></div>
+        ${cz.chamada ? `<div class="chamada">${esc(cz.chamada)}</div>` : ""}
+      </header>
+      ${faixas.join("") || `<div class="vazio">Nenhum produto marcado para o cartaz.<br>Escolha a linha do cartaz de cada produto no painel admin.</div>`}
+      ${l.rodape ? `<div class="rod">${esc(l.rodape)}</div>` : ""}`;
+    ajustar();
+  }
+
+  function ajustar() { $c.style.transform = `scale(${Math.min(innerWidth / 1920, innerHeight / 1080)})`; }
+  addEventListener("resize", ajustar);
+  window.telaCheia = () => (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)?.call(document.documentElement);
+
+  const carregar = () => V.carregarDados().then(montar).catch(() => {});
+  carregar();
+  if (new URLSearchParams(location.search).has("tv")) { document.body.classList.add("tv"); setInterval(carregar, 5 * 60 * 1000); }
+})();
+</script>
+</body>
+</html>

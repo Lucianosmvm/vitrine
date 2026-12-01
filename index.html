@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e63d6">
+<title>Catálogo</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="img/icone.png">
+<link rel="apple-touch-icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+  <header id="topo" class="topo"><div class="conteudo" id="topo-conteudo"></div></header>
+
+  <nav class="filtros" id="filtros"></nav>
+  <div class="busca"><input id="busca" type="search" placeholder="🔍 Buscar produto..."></div>
+
+  <main id="catalogo"><p class="vazio">Carregando...</p></main>
+
+  <footer class="rodape">
+    <div id="loja-info" class="loja-info oculto"></div>
+    <div id="rodape-texto"></div>
+    <a href="cartaz.html">ver cartaz</a>
+  </footer>
+
+  <button id="barra-pedido" class="barra-pedido oculto">
+    <span>🛒 <span id="barra-resumo"></span></span><b>Ver pedido →</b>
+  </button>
+
+  <div id="sacola" class="modal-fundo">
+    <div class="modal sacola">
+      <div class="sacola-topo"><h2>Seu pedido</h2><button id="sacola-fechar" class="x" aria-label="Fechar">✕</button></div>
+      <div id="sacola-itens"></div>
+      <div id="sacola-total" class="sacola-total"></div>
+      <div class="entrega">
+        <label><input type="radio" name="entrega" value="Vou retirar na loja" checked> Retirar na loja</label>
+        <label><input type="radio" name="entrega" value="Quero entrega"> Entrega</label>
+      </div>
+      <input id="cli-nome" type="text" placeholder="Seu nome" autocomplete="name">
+      <textarea id="cli-obs" placeholder="Observação (endereço para entrega, tamanho, cor, troco...)"></textarea>
+      <button id="sacola-enviar" class="btn btn-whats-enviar">💬 Enviar pedido pelo WhatsApp</button>
+      <button id="sacola-limpar" class="link-limpar">Limpar pedido</button>
+    </div>
+  </div>
+
+  <script src="js/comum.js?v=1"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>

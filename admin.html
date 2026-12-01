@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Administração</title>
+<link rel="icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+  <div class="barra-admin">
+    <h1 id="titulo-admin">⚙️ Administração</h1>
+    <a href="./" target="_blank">Site ↗</a>
+    <a href="cartaz.html" target="_blank">Cartaz ↗</a>
+    <button id="sair" class="oculto">Sair</button>
+  </div>
+
+  <!-- ======= Conexão ======= -->
+  <div class="painel" id="tela-config" hidden>
+    <section class="caixa">
+      <h2>🔑 Conectar ao GitHub</h2>
+      <p class="ajuda">Só precisa fazer isto uma vez em cada aparelho (celular, PC). O token fica salvo apenas neste navegador.</p>
+      <label for="cfg-token">Token do GitHub</label>
+      <input id="cfg-token" type="password" placeholder="github_pat_..." autocomplete="off">
+      <p class="ajuda">
+        Não tem um? <a target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new">Criar token aqui</a>
+        → <b>Repository access</b>: <i>Only select repositories</i> e marque o repositório desta loja
+        → <b>Permissions › Contents</b>: <i>Read and write</i> → <b>Generate token</b> e cole acima.
+      </p>
+      <details id="det-avancado">
+        <summary style="margin-top:14px;cursor:pointer;color:var(--suave)">Repositório (detectado automaticamente)</summary>
+        <div class="linha">
+          <div><label for="cfg-dono">Usuário / organização</label><input id="cfg-dono" type="text" autocapitalize="off"></div>
+          <div><label for="cfg-repo">Repositório</label><input id="cfg-repo" type="text" autocapitalize="off"></div>
+        </div>
+        <div class="linha">
+          <div><label for="cfg-pasta">Pasta dentro do repositório</label><input id="cfg-pasta" type="text" autocapitalize="off" placeholder="(vazio = raiz)"></div>
+          <div><label for="cfg-branch">Branch</label><input id="cfg-branch" type="text" value="main" autocapitalize="off"></div>
+        </div>
+      </details>
+      <div class="acoes"><button id="cfg-salvar" class="btn">Conectar</button></div>
+    </section>
+  </div>
+
+  <!-- ======= Área logada ======= -->
+  <div id="area" hidden>
+    <nav class="abas" id="abas">
+      <button data-aba="produtos" class="ativa">📦 Produtos</button>
+      <button data-aba="aparencia">🎨 Aparência</button>
+      <button data-aba="loja">🏪 Loja</button>
+      <button data-aba="categorias">🗂️ Categorias</button>
+    </nav>
+
+    <!-- Produtos -->
+    <div class="painel aba" id="aba-produtos">
+      <div class="acoes" style="margin-top:0">
+        <button id="novo" class="btn">＋ Novo produto</button>
+        <button id="recarregar" class="btn sec" title="Atualizar">↻</button>
+      </div>
+      <input id="filtro" type="search" placeholder="🔍 Buscar..." style="margin:12px 0">
+      <div id="lista" class="lista-admin"><p class="vazio">Carregando...</p></div>
+      <p class="ajuda" style="text-align:center;margin-top:18px">Depois de salvar, o site leva cerca de 1 minuto para mostrar a mudança.</p>
+    </div>
+
+    <!-- Aparência -->
+    <div class="painel aba" id="aba-aparencia" hidden>
+      <section class="caixa">
+        <h2>✨ Modelo pronto por ramo</h2>
+        <p class="ajuda">Escolha o ramo da loja para aplicar cores, fonte e ícone de uma vez. Depois você pode ajustar cada coisa.</p>
+        <div class="linha" style="align-items:end">
+          <div><label for="ap-ramo">Ramo</label><select id="ap-ramo"></select></div>
+          <div><button id="ap-aplicar-ramo" class="btn sec" style="width:100%">Aplicar modelo</button></div>
+        </div>
+      </section>
+
+      <section class="caixa">
+        <h2>🎨 Cor principal</h2>
+        <div class="temas" id="ap-temas"></div>
+      </section>
+
+      <section class="caixa">
+        <h2>🔤 Estilo das letras</h2>
+        <div class="fontes" id="ap-fontes"></div>
+      </section>
+
+      <section class="caixa">
+        <h2>🖼️ Logo</h2>
+        <p class="ajuda">Use de preferência um PNG com fundo transparente. Sem logo, aparece o nome da loja.</p>
+        <input id="ap-logo" type="file" accept="image/*" style="margin-top:10px">
+        <div class="preview-img" id="ap-logo-prev" style="background:var(--cor)">—</div>
+        <button id="ap-logo-tirar" class="btn sec oculto" style="margin-top:8px;padding:8px 12px;font-size:.85rem">Remover logo</button>
+      </section>
+
+      <section class="caixa">
+        <h2>🌄 Banner do topo</h2>
+        <p class="ajuda">Uma foto larga da loja ou dos produtos (formato deitado). Sem banner, o topo fica na cor principal.</p>
+        <input id="ap-banner" type="file" accept="image/*" style="margin-top:10px">
+        <div class="preview-banner" id="ap-banner-prev">sem banner</div>
+        <button id="ap-banner-tirar" class="btn sec oculto" style="margin-top:8px;padding:8px 12px;font-size:.85rem">Remover banner</button>
+      </section>
+
+      <section class="caixa">
+        <h2>🙂 Ícone padrão</h2>
+        <p class="ajuda">Aparece nos produtos sem foto e nas categorias sem ícone. Pode ser qualquer emoji.</p>
+        <input id="ap-icone" type="text" maxlength="4" style="width:90px;font-size:1.6rem;text-align:center;margin-top:8px">
+      </section>
+
+      <section class="caixa">
+        <h2>👀 Prévia</h2>
+        <div class="mini-preview" id="ap-preview"></div>
+      </section>
+
+      <div class="salvar-fixo"><button id="ap-salvar" class="btn">Salvar e publicar aparência</button></div>
+    </div>
+
+    <!-- Loja -->
+    <div class="painel aba" id="aba-loja" hidden>
+      <section class="caixa">
+        <h2>🏪 Dados da loja</h2>
+        <label for="lj-nome">Nome da loja *</label><input id="lj-nome" type="text">
+        <label for="lj-slogan">Frase / slogan</label><input id="lj-slogan" type="text" placeholder="Ex: Qualidade todo dia!">
+        <label for="lj-whats">WhatsApp para pedidos (com DDD)</label><input id="lj-whats" type="text" inputmode="tel" placeholder="(51) 99999-9999">
+        <p class="ajuda">Sem número, o cliente escolhe o contato no WhatsApp ao enviar o pedido.</p>
+        <label for="lj-end">Endereço</label><input id="lj-end" type="text" placeholder="Rua, número – bairro, cidade">
+        <label for="lj-hora">Horário</label><input id="lj-hora" type="text" placeholder="Ex: Seg a sáb, 8h às 19h">
+        <label for="lj-insta">Instagram</label><input id="lj-insta" type="text" autocapitalize="off" placeholder="@minhaloja">
+        <label for="lj-rodape">Texto do rodapé</label><input id="lj-rodape" type="text">
+      </section>
+      <section class="caixa">
+        <h2>⚙️ Opções do catálogo</h2>
+        <label class="check"><input id="lj-precos" type="checkbox"> Mostrar preços</label>
+        <label class="check"><input id="lj-pedidos" type="checkbox"> Permitir montar pedido e enviar pelo WhatsApp</label>
+      </section>
+      <section class="caixa">
+        <h2>🪧 Cartaz</h2>
+        <p class="ajuda">O cartaz é deitado e tem até duas faixas de produtos. Em cada produto você escolhe em qual faixa ele aparece.</p>
+        <label for="lj-chamada">Chamada no topo do cartaz</label><input id="lj-chamada" type="text" placeholder="Ex: OFERTAS DA SEMANA">
+        <div class="linha">
+          <div><label for="lj-t1">Título da faixa 1</label><input id="lj-t1" type="text" placeholder="Ex: Destaques"></div>
+          <div><label for="lj-t2">Título da faixa 2</label><input id="lj-t2" type="text" placeholder="Ex: Mais produtos"></div>
+        </div>
+      </section>
+      <div class="salvar-fixo"><button id="lj-salvar" class="btn">Salvar e publicar dados da loja</button></div>
+    </div>
+
+    <!-- Categorias -->
+    <div class="painel aba" id="aba-categorias" hidden>
+      <section class="caixa">
+        <h2>🗂️ Categorias</h2>
+        <p class="ajuda">Toque no ícone para trocar o emoji. Use ↑ ↓ para mudar a ordem no site. Renomear uma categoria atualiza os produtos dela.</p>
+      </section>
+      <div id="cats" class="lista-admin"></div>
+      <div class="acoes"><button id="cat-nova" class="btn sec">＋ Nova categoria</button></div>
+      <div class="salvar-fixo"><button id="cat-salvar" class="btn">Salvar e publicar categorias</button></div>
+    </div>
+  </div>
+
+  <!-- ======= Formulário de produto ======= -->
+  <div id="modal" class="modal-fundo">
+    <form id="form" class="modal" autocomplete="off">
+      <h2 id="form-titulo">Novo produto</h2>
+      <label for="f-nome">Nome *</label>
+      <input id="f-nome" type="text" required>
+      <label for="f-cat">Categoria *</label>
+      <select id="f-cat" required></select>
+      <div class="linha">
+        <div><label for="f-preco">Preço (R$)</label><input id="f-preco" type="text" inputmode="decimal" placeholder="Vazio = consulte"></div>
+        <div><label for="f-antigo">Preço antigo (promoção)</label><input id="f-antigo" type="text" inputmode="decimal" placeholder="Opcional, aparece riscado"></div>
+      </div>
+      <label for="f-desc">Descrição</label>
+      <textarea id="f-desc" placeholder="Tamanho, cor, sabor, detalhes..."></textarea>
+      <label for="f-cartaz">Aparece no cartaz</label>
+      <select id="f-cartaz"></select>
+      <label class="check"><input id="f-esgotado" type="checkbox"> Esgotado (esconde do site e do cartaz)</label>
+      <label>Foto</label>
+      <input id="f-foto" type="file" accept="image/*">
+      <div class="preview-img" id="f-preview">🛍️</div>
+      <button type="button" id="f-tirar-foto" class="btn sec oculto" style="margin-top:8px;padding:8px 12px;font-size:.85rem">Remover foto</button>
+      <div class="acoes">
+        <button type="submit" id="f-salvar" class="btn">Salvar e publicar</button>
+        <button type="button" id="f-cancelar" class="btn sec">Cancelar</button>
+        <button type="button" id="f-excluir" class="btn perigo oculto">Excluir</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="aviso" class="aviso"></div>
+
+  <script src="js/comum.js?v=1"></script>
+  <script src="js/admin.js?v=1"></script>
+</body>
+</html>
