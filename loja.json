@@ -4,7 +4,7 @@
     "slogan": "Tudo o que você precisa, num só lugar",
     "logo": "",
     "banner": "",
-    "tema": "azul",
+    "tema": "rosa",
     "fonte": "moderna",
     "ramo": "geral",
     "iconePadrao": "🛍️",
@@ -15,19 +15,86 @@
     "rodape": "Imagens meramente ilustrativas. Preços sujeitos a alteração.",
     "mostrarPrecos": true,
     "pedidos": true,
-    "cartaz": { "titulo1": "Destaques", "titulo2": "Mais produtos", "chamada": "OFERTAS DA SEMANA" }
+    "cartaz": {
+      "titulo1": "Destaques",
+      "titulo2": "Mais produtos",
+      "chamada": "OFERTAS DA SEMANA"
+    }
   },
   "categorias": [
-    { "nome": "Novidades", "icone": "✨" },
-    { "nome": "Mais vendidos", "icone": "🔥" },
-    { "nome": "Promoções", "icone": "🏷️" }
+    {
+      "nome": "Novidades",
+      "icone": "✨"
+    },
+    {
+      "nome": "Mais vendidos",
+      "icone": "🔥"
+    },
+    {
+      "nome": "Promoções",
+      "icone": "🏷️"
+    }
   ],
   "produtos": [
-    { "id": "ex1", "nome": "Produto exemplo 1", "categoria": "Novidades", "descricao": "Edite ou exclua no painel de administração", "preco": 29.9, "precoAntigo": null, "imagem": "", "cartaz": "1" },
-    { "id": "ex2", "nome": "Produto exemplo 2", "categoria": "Novidades", "descricao": "Coloque foto, preço e descrição", "preco": 49.9, "precoAntigo": null, "imagem": "", "cartaz": "1" },
-    { "id": "ex3", "nome": "Produto exemplo 3", "categoria": "Mais vendidos", "descricao": "Tamanho, sabor, cor ou detalhes", "preco": 15, "precoAntigo": null, "imagem": "", "cartaz": "1" },
-    { "id": "ex4", "nome": "Produto exemplo 4", "categoria": "Mais vendidos", "descricao": "", "preco": 8.5, "precoAntigo": null, "imagem": "", "cartaz": "2" },
-    { "id": "ex5", "nome": "Produto em promoção", "categoria": "Promoções", "descricao": "Preço antigo aparece riscado", "preco": 19.9, "precoAntigo": 25.9, "imagem": "", "cartaz": "2" },
-    { "id": "ex6", "nome": "Produto sem preço", "categoria": "Promoções", "descricao": "Sem preço aparece \"Consulte\"", "preco": null, "precoAntigo": null, "imagem": "", "cartaz": "2" }
+    {
+      "id": "ex1",
+      "nome": "Produto exemplo 1",
+      "categoria": "Novidades",
+      "descricao": "Edite ou exclua no painel de administração",
+      "preco": 29.9,
+      "precoAntigo": null,
+      "imagem": "",
+      "cartaz": "1"
+    },
+    {
+      "id": "ex2",
+      "nome": "Produto exemplo 2",
+      "categoria": "Novidades",
+      "descricao": "Coloque foto, preço e descrição",
+      "preco": 49.9,
+      "precoAntigo": null,
+      "imagem": "",
+      "cartaz": "1"
+    },
+    {
+      "id": "ex3",
+      "nome": "Produto exemplo 3",
+      "categoria": "Mais vendidos",
+      "descricao": "Tamanho, sabor, cor ou detalhes",
+      "preco": 15,
+      "precoAntigo": null,
+      "imagem": "",
+      "cartaz": "1"
+    },
+    {
+      "id": "ex4",
+      "nome": "Produto exemplo 4",
+      "categoria": "Mais vendidos",
+      "descricao": "",
+      "preco": 8.5,
+      "precoAntigo": null,
+      "imagem": "",
+      "cartaz": "2"
+    },
+    {
+      "id": "ex5",
+      "nome": "Produto em promoção",
+      "categoria": "Promoções",
+      "descricao": "Preço antigo aparece riscado",
+      "preco": 19.9,
+      "precoAntigo": 25.9,
+      "imagem": "",
+      "cartaz": "2"
+    },
+    {
+      "id": "ex6",
+      "nome": "Produto sem preço",
+      "categoria": "Promoções",
+      "descricao": "Sem preço aparece \"Consulte\"",
+      "preco": null,
+      "precoAntigo": null,
+      "imagem": "",
+      "cartaz": "2"
+    }
   ]
 }
