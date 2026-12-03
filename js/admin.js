@@ -404,14 +404,32 @@
     $("ap-banner-prev").textContent = banner ? "" : "sem banner";
     $("ap-banner-tirar").classList.toggle("oculto", !banner);
     const l = dados.loja, ic = $("ap-icone").value || "🛍️";
+    // Prévia no estilo do catálogo (layout Shoppe): fundo branco, cor da loja nos detalhes
+    const t = V.TEMAS[ap.tema] || V.TEMAS.azul, fo = V.FONTES[ap.fonte] || V.FONTES.shoppe;
+    const cor = t.cor, clara = V.misturar(cor, "#ffffff", .88), ft = fo.css, fx = fo.texto || (fo.soTitulo ? V.FONTES.shoppe.texto : fo.css);
+    const bola = `<span style="width:22px;height:22px;border-radius:50%;background:${cor};display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12px">→</span>`;
+    const ico = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="${cor}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
     $("ap-preview").innerHTML = `
-      <div class="topo ${banner ? "com-banner" : ""}" style="${banner ? `background-image:url('${banner}')` : ""}"><div class="conteudo">
-        ${logo ? `<img class="logo" src="${esc(logo)}" alt="">` : `<h1 class="nome-loja">${esc(l.nome || "Minha Loja")}</h1>`}
-        ${l.slogan ? `<div class="slogan">${esc(l.slogan)}</div>` : ""}</div></div>
-      <div class="filtros" style="position:static"><span class="chip ativo">Todos</span><span class="chip">${ic} Categoria</span></div>
-      <div style="padding:12px"><div class="card"><div class="foto"><span class="sem">${ic}</span></div>
-        <div class="info"><div class="nome">Produto de exemplo</div><div class="desc">Assim os produtos vão aparecer</div>
-        <div class="rodape-card"><div class="precos"><span class="preco">R$ 19,90</span></div><span class="add">＋ Adicionar</span></div></div></div></div>`;
+      <div style="background:#fff;font-family:${fx};color:#000;padding:12px 14px 0">
+        <div style="display:flex;align-items:center;gap:10px">
+          ${logo ? `<img src="${esc(logo)}" alt="" style="height:30px;max-width:40%;object-fit:contain">` : `<b style="font-family:${ft};font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%">${esc(l.nome || "Minha Loja")}</b>`}
+          <span style="flex:1;background:#f8f8f8;border-radius:14px;height:28px;display:flex;align-items:center;padding:0 10px;color:#bbb;font-size:12px">Buscar</span>
+        </div>
+        <div style="margin-top:10px;border-radius:8px;aspect-ratio:335/150;background:${banner ? `url('${banner}') center/cover` : cor};display:flex;align-items:flex-end;padding:10px;color:#fff;font-family:${ft};font-weight:700;font-size:17px">${l.slogan || !banner ? esc(l.slogan || l.nome || "") : ""}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px"><b style="font-family:${ft};font-size:16px">Categorias</b><span style="font-family:${ft};font-weight:700;font-size:12px;display:flex;align-items:center;gap:6px">Ver tudo ${bola}</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          ${[0, 1].map(() => `<div style="background:#fff;border-radius:8px;box-shadow:0 4px 8px rgba(0,0,0,.1);padding:5px"><div style="aspect-ratio:2/1.3;background:#f9f9f9;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:22px">${ic}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:5px"><b style="font-family:${ft};font-size:13px">Categoria</b><small style="background:${clara};border-radius:5px;padding:1px 6px;font-weight:700;font-size:10px">4</small></div></div>`).join("")}
+        </div>
+        <div style="display:flex;gap:8px;margin:14px 0 12px">
+          <span style="flex:1;height:30px;border-radius:9px;background:#202020;color:#f3f3f3;display:flex;align-items:center;justify-content:center;font-size:12px">Adicionar</span>
+          <span style="flex:1;height:30px;border-radius:9px;background:${cor};color:#f3f3f3;display:flex;align-items:center;justify-content:center;font-size:12px">Comprar agora</span>
+        </div>
+        <div style="display:flex;justify-content:space-around;border-top:1px solid #eee;padding:10px 0">
+          ${ico('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/>')}${ico('<path d="M12 20s-7.5-4.6-9.3-9.2C1.5 7.6 3.6 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.5 3.1 4.3 6.3C19.5 15.4 12 20 12 20z"/>')}${ico('<rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 9h8M8 13h8"/>')}${ico('<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>')}
+        </div>
+      </div>
+      <p class="ajuda" style="padding:8px 4px 0">No catálogo, a cor escolhida aparece nos botões, ícones e destaques. O fundo fica branco.</p>`;
+
   }
   $("ap-temas").onclick = e => { const b = e.target.closest("[data-tema]"); if (b) { ap.tema = b.dataset.tema; desenharAparencia(); } };
   $("ap-fontes").onclick = e => { const b = e.target.closest("[data-fonte]"); if (b) { ap.fonte = b.dataset.fonte; desenharAparencia(); } };
