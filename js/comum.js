@@ -8,7 +8,7 @@ window.Vitrine = (function () {
     dourado:  { nome: "Dourado",  cor: "#c28a00", fundo: "#fffbf0" },
     verde:    { nome: "Verde",    cor: "#2e7d32", fundo: "#f5fbf5" },
     menta:    { nome: "Menta",    cor: "#00897b", fundo: "#f2fbfa" },
-    azul:     { nome: "Azul",     cor: "#1e63d6", fundo: "#f4f8ff" },
+    azul:     { nome: "Azul",     cor: "#004cff", fundo: "#ffffff" },
     marinho:  { nome: "Marinho",  cor: "#1f2d6b", fundo: "#f5f6fb" },
     roxo:     { nome: "Roxo",     cor: "#7b1fa2", fundo: "#faf5fc" },
     lilas:    { nome: "Lilás",    cor: "#8e6cc9", fundo: "#f8f5fd" },
@@ -18,6 +18,7 @@ window.Vitrine = (function () {
   };
 
   const FONTES = {
+    shoppe:     { nome: "Shoppe",     familia: ["Raleway", "Nunito Sans"], css: "'Raleway', system-ui, sans-serif", texto: "'Nunito Sans', system-ui, sans-serif" },
     moderna:    { nome: "Moderna",    familia: "Poppins",          css: "'Poppins', system-ui, sans-serif" },
     arredondada:{ nome: "Arredondada",familia: "Nunito",           css: "'Nunito', system-ui, sans-serif" },
     elegante:   { nome: "Elegante",   familia: "Playfair Display", css: "'Playfair Display', Georgia, serif", soTitulo: true },
@@ -28,7 +29,7 @@ window.Vitrine = (function () {
 
   // Modelos por ramo: aplicam cores, fonte e ícone padrão de uma vez
   const RAMOS = {
-    geral:      { nome: "Loja em geral", tema: "azul",     fonte: "moderna",     icone: "🛍️" },
+    geral:      { nome: "Loja em geral", tema: "azul",     fonte: "shoppe",      icone: "🛍️" },
     sorveteria: { nome: "Sorveteria",    tema: "rosa",     fonte: "arredondada", icone: "🍦" },
     padaria:    { nome: "Padaria / Confeitaria", tema: "cafe", fonte: "classica", icone: "🥐" },
     lanchonete: { nome: "Lanchonete",    tema: "vermelho", fonte: "impacto",     icone: "🍔" },
@@ -37,7 +38,7 @@ window.Vitrine = (function () {
     hortifruti: { nome: "Hortifrúti",    tema: "verde",    fonte: "arredondada", icone: "🥬" },
     mercado:    { nome: "Mercado",       tema: "verde",    fonte: "moderna",     icone: "🛒" },
     bebidas:    { nome: "Bebidas / Adega", tema: "marinho", fonte: "impacto",    icone: "🍺" },
-    roupas:     { nome: "Roupas / Moda", tema: "preto",    fonte: "elegante",    icone: "👗" },
+    roupas:     { nome: "Roupas / Moda", tema: "azul",     fonte: "shoppe",      icone: "👗" },
     calcados:   { nome: "Calçados",      tema: "grafite",  fonte: "moderna",     icone: "👟" },
     beleza:     { nome: "Beleza / Cosméticos", tema: "lilas", fonte: "elegante", icone: "💄" },
     farmacia:   { nome: "Farmácia",      tema: "menta",    fonte: "moderna",     icone: "💊" },
@@ -60,18 +61,20 @@ window.Vitrine = (function () {
 
   const fontesCarregadas = new Set();
   function carregarFonte(f) {
-    if (!f.familia || fontesCarregadas.has(f.familia)) return;
-    fontesCarregadas.add(f.familia);
-    const l = document.createElement("link");
-    l.rel = "stylesheet";
-    l.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(f.familia)}:wght@400;600;700;800&display=swap`;
-    document.head.appendChild(l);
+    [].concat(f.familia || []).forEach(fam => {
+      if (fontesCarregadas.has(fam)) return;
+      fontesCarregadas.add(fam);
+      const l = document.createElement("link");
+      l.rel = "stylesheet";
+      l.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(fam)}:wght@300;400;500;600;700;800&display=swap`;
+      document.head.appendChild(l);
+    });
   }
 
   // Aplica cores e fonte da loja na página (variáveis CSS)
   function aplicarTema(loja) {
     const t = TEMAS[loja?.tema] || TEMAS.azul;
-    const f = FONTES[loja?.fonte] || FONTES.moderna;
+    const f = FONTES[loja?.fonte] || FONTES.shoppe;
     carregarFonte(f);
     const r = document.documentElement.style;
     r.setProperty("--cor", t.cor);
@@ -80,7 +83,7 @@ window.Vitrine = (function () {
     r.setProperty("--cor-borda", misturar(t.cor, "#ffffff", .8));
     r.setProperty("--fundo", t.fundo);
     r.setProperty("--fonte-titulo", f.css);
-    r.setProperty("--fonte-texto", f.soTitulo ? FONTES.simples.css : f.css);
+    r.setProperty("--fonte-texto", f.texto || (f.soTitulo ? FONTES.shoppe.texto : f.css));
     let meta = document.querySelector('meta[name="theme-color"]');
     if (!meta) { meta = document.createElement("meta"); meta.name = "theme-color"; document.head.appendChild(meta); }
     meta.content = t.cor;

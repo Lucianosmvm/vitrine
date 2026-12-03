@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1e63d6">
+<meta name="theme-color" content="#ffffff">
 <title>Catálogo</title>
 <!--PREVIA-->
 <meta name="description" content="Catálogo digital">
@@ -17,87 +17,26 @@
 <link rel="apple-touch-icon" href="img/icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/loja.css?v=5">
 </head>
 <body>
-  <header id="topo" class="topo"><div class="conteudo" id="topo-conteudo"></div></header>
+  <div class="app" id="app"><p class="vazio">Carregando...</p></div>
 
-  <nav class="filtros" id="filtros"></nav>
-  <div class="busca"><input id="busca" type="search" placeholder="🔍 Buscar produto..."></div>
-
-  <main id="catalogo"><p class="vazio">Carregando...</p></main>
-
-  <footer class="rodape">
-    <div id="loja-info" class="loja-info oculto"></div>
-    <div id="rodape-texto"></div>
-    <a href="cartaz.html">ver cartaz</a>
-  </footer>
-
-  <!-- Página do produto -->
-  <div id="detalhe" class="modal-fundo">
-    <div class="modal detalhe">
-      <button id="d-fechar" class="x d-fechar" aria-label="Fechar">✕</button>
-      <div class="d-galeria" id="d-galeria"></div>
-      <div class="d-mini" id="d-mini"></div>
-      <div class="d-info">
-        <h2 id="d-nome"></h2>
-        <div class="d-precos" id="d-preco"></div>
-        <p class="d-desc" id="d-desc"></p>
-        <div id="d-opcoes"></div>
-        <div id="d-comprar" class="d-comprar">
-          <div class="qtd d-qtd"><button id="d-menos" aria-label="Menos">−</button><span id="d-qtd">1</span><button id="d-mais" aria-label="Mais">＋</button></div>
-          <button id="d-adicionar" class="btn">＋ Adicionar ao pedido</button>
-        </div>
-        <button id="d-compartilhar" class="btn sec d-compartilhar">🔗 Compartilhar este produto</button>
-      </div>
+  <nav class="nav" id="nav">
+    <div class="dentro">
+      <button data-ir="inicio" aria-label="Início"></button>
+      <button data-ir="favoritos" aria-label="Favoritos"></button>
+      <button data-ir="categorias" aria-label="Categorias"></button>
+      <button data-ir="pedido" aria-label="Pedido"></button>
+      <button data-ir="loja" aria-label="A loja"></button>
     </div>
-  </div>
-
-  <button id="barra-pedido" class="barra-pedido oculto">
-    <span>🛒 <span id="barra-resumo"></span></span><b>Ver pedido →</b>
-  </button>
-
-  <div id="sacola" class="modal-fundo">
-    <div class="modal sacola">
-      <div id="tela-pedido">
-      <div class="sacola-topo"><h2>Seu pedido</h2><button id="sacola-fechar" class="x" aria-label="Fechar">✕</button></div>
-      <div id="sacola-itens"></div>
-      <div id="sacola-total" class="sacola-total"></div>
-      <div class="entrega">
-        <label><input type="radio" name="entrega" value="Vou retirar na loja" checked> Retirar na loja</label>
-        <label><input type="radio" name="entrega" value="Quero entrega"> Entrega</label>
-      </div>
-      <div id="pagamento" class="pagamento oculto">
-        <b>Pagamento</b>
-        <label><input type="radio" name="pag" value="pix" checked> 💠 Pix agora</label>
-        <label><input type="radio" name="pag" value="local"> Pagar na retirada / entrega</label>
-      </div>
-      <input id="cli-nome" type="text" placeholder="Seu nome" autocomplete="name">
-      <textarea id="cli-obs" placeholder="Observação (endereço para entrega, tamanho, cor, troco...)"></textarea>
-      <button id="sacola-enviar" class="btn btn-whats-enviar">💬 Enviar pedido pelo WhatsApp</button>
-      <button id="sacola-limpar" class="link-limpar">Limpar pedido</button>
-      </div>
-
-      <div id="tela-pix" class="tela-pix oculto">
-        <div class="sacola-topo"><h2>💠 Pague com Pix</h2><button id="pix-fechar" class="x" aria-label="Fechar">✕</button></div>
-        <div class="pix-valor" id="pix-valor"></div>
-        <div class="pix-pedido">Pedido <b id="pix-codigo"></b></div>
-        <div class="pix-qr" id="pix-qr"></div>
-        <p class="pix-dica">Abra o app do seu banco, escolha <b>Pix → Ler QR Code</b> ou use o <b>Pix copia e cola</b>:</p>
-        <textarea id="pix-copia" class="pix-copia" readonly rows="3"></textarea>
-        <button id="pix-copiar" class="btn sec pix-btn">📋 Copiar código Pix</button>
-        <p class="pix-recebedor" id="pix-recebedor"></p>
-        <button id="pix-paguei" class="btn btn-whats-enviar">✅ Já paguei – enviar pedido no WhatsApp</button>
-        <button id="pix-voltar" class="link-limpar">← Voltar ao pedido</button>
-      </div>
-    </div>
-  </div>
+  </nav>
 
   <div id="aviso" class="aviso"></div>
 
-  <script src="js/qrcode.js?v=4"></script>
-  <script src="js/pix.js?v=4"></script>
-  <script src="js/comum.js?v=4"></script>
-  <script src="js/app.js?v=4"></script>
+  <script src="js/qrcode.js?v=5"></script>
+  <script src="js/pix.js?v=5"></script>
+  <script src="js/comum.js?v=5"></script>
+  <script src="js/app.js?v=5"></script>
 </body>
 </html>
