@@ -255,12 +255,12 @@ textarea.campo{min-height:56px;resize:vertical}
 
 /* ---------- Topo e fundo na cor da loja ---------- */
 body{background:var(--fundo,#fff)}
-.topo{background:var(--cor);padding:16px 20px 62px;margin-bottom:-46px}
-.topo.simples{padding-bottom:16px;margin-bottom:0}
+.topo{background:var(--cor);padding:16px 20px;margin:0}
+.topo.simples{padding-bottom:16px}
 .topo .marca{color:#fff}
 .busca{background:#fff}
 .busca .chip-filtro{color:var(--cor)}
-.banner{position:relative;z-index:1;box-shadow:0 6px 16px rgba(0,0,0,.12)}
+.banner{position:relative;z-index:1;margin-top:20px;box-shadow:var(--sombra-card)}
 .banner.sem-imagem{background:linear-gradient(135deg,var(--cor-esc),var(--cor))}
 .cab-tela{background:var(--cor);margin:0 -20px;padding:20px 20px 18px}
 .cab-tela .t-tela{color:#fff}

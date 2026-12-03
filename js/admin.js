@@ -411,7 +411,7 @@
     const ico = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="${cor}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
     $("ap-preview").innerHTML = `
       <div style="background:${t.fundo};font-family:${fx};color:#000">
-        <div style="display:flex;align-items:center;gap:10px;background:${cor};padding:12px 14px 46px;margin-bottom:-36px">
+        <div style="display:flex;align-items:center;gap:10px;background:${cor};padding:12px 14px;margin-bottom:12px">
           ${logo ? `<img src="${esc(logo)}" alt="" style="height:30px;max-width:40%;object-fit:contain">` : `<b style="font-family:${ft};font-size:20px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%">${esc(l.nome || "Minha Loja")}</b>`}
           <span style="flex:1;background:#fff;border-radius:14px;height:28px;display:flex;align-items:center;padding:0 10px;color:#bbb;font-size:12px">Buscar</span>
         </div>
