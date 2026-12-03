@@ -1,13 +1,13 @@
 {
   "loja": {
-    "nome": "Cantinho dos Encantos",
+    "nome": "Minha Loja",
     "slogan": "Tudo o que você precisa, num só lugar",
-    "logo": "img/loja/logo-mx7quyb2.webp",
-    "banner": "img/loja/banner-mx7qumeb.webp",
+    "logo": "",
+    "banner": "",
     "tema": "rosa",
-    "fonte": "elegante",
-    "ramo": "roupas",
-    "iconePadrao": "👗",
+    "fonte": "moderna",
+    "ramo": "geral",
+    "iconePadrao": "🛍️",
     "whatsapp": "",
     "endereco": "",
     "horario": "",
@@ -16,11 +16,10 @@
     "mostrarPrecos": true,
     "pedidos": true,
     "cartaz": {
-      "chamada": "OFERTAS DA SEMANA",
       "titulo1": "Destaques",
-      "titulo2": "Mais produtos"
-    },
-    "pix": null
+      "titulo2": "Mais produtos",
+      "chamada": "OFERTAS DA SEMANA"
+    }
   },
   "categorias": [
     {

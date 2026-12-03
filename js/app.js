@@ -10,10 +10,10 @@
   // ---------- carrinho: { chave: { id, sel: {grupo: valor}, q } } ----------
   let carrinho = {};
   try {
-    const bruto = JSON.parse(localStorage.getItem("vitrine_carrinho") || "{}");
+    const bruto = JSON.parse(localStorage.getItem("vitrine_carrinho:" + location.pathname) || "{}");
     for (const [k, v] of Object.entries(bruto)) carrinho[k] = typeof v === "number" ? { id: k, sel: {}, q: v } : v;
   } catch { carrinho = {}; }
-  const guardar = () => { try { localStorage.setItem("vitrine_carrinho", JSON.stringify(carrinho)); } catch { } };
+  const guardar = () => { try { localStorage.setItem("vitrine_carrinho:" + location.pathname, JSON.stringify(carrinho)); } catch { } };
 
   const loja = () => dados.loja;
   const mostrarPrecos = () => loja().mostrarPrecos !== false;

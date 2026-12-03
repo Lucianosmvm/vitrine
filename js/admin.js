@@ -14,8 +14,21 @@
     op.push({ dono, repo: h, pasta: partes.join("/") });
     return op;
   }
-  let cfg = null;
-  try { cfg = JSON.parse(localStorage.getItem("vitrine_cfg") || "null"); } catch { }
+  // Cada loja guarda a própria conexão (várias lojas podem estar no mesmo endereço *.github.io)
+  const SITE = location.pathname.replace(/[^/]*$/, "");
+  const CHAVE_CFG = "vitrine_cfg:" + SITE;
+  const confere = c => { const op = detectarRepo(); return !op.length || op.some(o => o.dono.toLowerCase() === (c.dono || "").toLowerCase() && o.repo.toLowerCase() === (c.repo || "").toLowerCase() && (o.pasta || "") === (c.pasta || "")); };
+  let cfg = null, tokenReaproveitado = "";
+  try {
+    cfg = JSON.parse(localStorage.getItem(CHAVE_CFG) || "null");
+    if (cfg && !confere(cfg)) { tokenReaproveitado = cfg.token; cfg = null; }
+    if (!cfg) {
+      // Token salvo por outra loja neste navegador: reaproveita só o token, nunca o repositório
+      const outro = JSON.parse(localStorage.getItem("vitrine_cfg") || "null")
+        || Object.keys(localStorage).filter(k => k.startsWith("vitrine_cfg:")).map(k => JSON.parse(localStorage.getItem(k) || "null")).find(Boolean);
+      if (outro?.token) tokenReaproveitado = outro.token;
+    }
+  } catch { cfg = null; }
 
   function mostrarConfig() {
     const d = detectarRepo()[0] || {};
@@ -42,14 +55,14 @@
         try { await carregar(); erro = null; break; } catch (e) { erro = e; if (e.status !== 404) break; }
       }
       if (erro) throw erro;
-      localStorage.setItem("vitrine_cfg", JSON.stringify(cfg));
+      localStorage.setItem(CHAVE_CFG, JSON.stringify(cfg));
       entrar(); aviso("Conectado ✔");
     } catch (e) { cfg = null; aviso(e.message, true); }
     b.disabled = false; b.textContent = "Conectar";
   };
   $("sair").onclick = () => {
     if (!confirm("Desconectar este aparelho? Você vai precisar colar o token de novo.")) return;
-    localStorage.removeItem("vitrine_cfg"); cfg = null; mostrarConfig();
+    localStorage.removeItem(CHAVE_CFG); localStorage.removeItem("vitrine_cfg"); cfg = null; mostrarConfig();
   };
 
   // ================= API do GitHub =================
@@ -571,5 +584,8 @@
   // Cores da loja já no carregamento (antes de conectar)
   V.carregarDados().then(d => V.aplicarTema(d.loja)).catch(() => { });
   if (cfg?.token) carregar().then(entrar).catch(e => { aviso(e.message, true); mostrarConfig(); });
-  else mostrarConfig();
+  else {
+    mostrarConfig();
+    if (tokenReaproveitado && detectarRepo().length) { $("cfg-token").value = tokenReaproveitado; $("cfg-salvar").click(); }
+  }
 })();
