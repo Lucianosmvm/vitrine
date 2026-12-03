@@ -276,3 +276,6 @@ body{background:var(--fundo,#fff)}
 .pix-copia{background:#fff}
 .galeria{background:#fff}
 .vazio .icone-grande{background:#fff}
+/* Faixas coloridas de ponta a ponta da tela, também no computador */
+body{overflow-x:hidden}
+.topo,.cab-tela,.loja-topo{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:calc(50vw - 50% + 20px);padding-right:calc(50vw - 50% + 20px)}
