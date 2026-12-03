@@ -105,9 +105,9 @@
       ? `<span class="chip-filtro">${esc(filtroCat)} <button data-ir="inicio" aria-label="Tirar filtro">${IC.x}</button></span>`
       : `<input id="campo-busca" type="search" placeholder="Buscar" value="${esc(valor)}" enterkeyhint="search">`}${IC.busca}</label>`;
   }
-  function topo(filtroCat) {
+  function topo(filtroCat, inicio) {
     const l = loja();
-    return `<header class="topo">${l.logo ? `<img class="logo" src="${esc(l.logo)}" alt="${esc(l.nome)}">` : `<h1 class="marca ${(l.nome || "").length > 11 ? "longo" : ""}">${esc(l.nome || "Loja")}</h1>`}${busca(termo, filtroCat)}</header>`;
+    return `<header class="topo ${inicio ? "" : "simples"}">${l.logo ? `<img class="logo" src="${esc(l.logo)}" alt="${esc(l.nome)}">` : `<h1 class="marca ${(l.nome || "").length > 11 ? "longo" : ""}">${esc(l.nome || "Loja")}</h1>`}${busca(termo, filtroCat)}</header>`;
   }
   function rodape() {
     const l = loja();
@@ -121,7 +121,7 @@
     const destaques = vis.filter(p => String(p.cartaz ?? "1") === "1").slice(0, 10);
     const novidades = vis.slice(-8).reverse();
     const promos = vis.filter(emPromo).slice(0, 6);
-    let h = topo();
+    let h = topo(null, true);
     // Com banner, o texto só aparece se houver frase (o banner costuma já trazer o nome da loja)
     const txtBanner = l.slogan || !l.banner ? `<div class="txt"><h2>${esc(l.slogan || l.nome || "Bem-vindo!")}</h2>${l.slogan && l.nome && !l.banner ? `<p>${esc(l.nome)}</p>` : ""}</div>` : "";
     h += `<div class="banner ${l.banner ? (txtBanner ? "" : "so-imagem") : "sem-imagem"}" ${bg(l.banner)}>${txtBanner}</div>`;
@@ -413,7 +413,6 @@
   V.carregarDados().then(d => {
     dados = d;
     V.aplicarTema(d.loja); V.aplicarIdentidade(d.loja);
-    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = "#ffffff";
     whats = (d.loja.whatsapp || "").replace(/\D/g, "");
     if (whats && whats.length <= 11) whats = "55" + whats;
     // Link compartilhado de um produto: ?p=ID abre direto a página dele

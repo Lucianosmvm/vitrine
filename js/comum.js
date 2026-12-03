@@ -8,7 +8,7 @@ window.Vitrine = (function () {
     dourado:  { nome: "Dourado",  cor: "#c28a00", fundo: "#fffbf0" },
     verde:    { nome: "Verde",    cor: "#2e7d32", fundo: "#f5fbf5" },
     menta:    { nome: "Menta",    cor: "#00897b", fundo: "#f2fbfa" },
-    azul:     { nome: "Azul",     cor: "#004cff", fundo: "#ffffff" },
+    azul:     { nome: "Azul",     cor: "#004cff", fundo: "#f3f6ff" },
     marinho:  { nome: "Marinho",  cor: "#1f2d6b", fundo: "#f5f6fb" },
     roxo:     { nome: "Roxo",     cor: "#7b1fa2", fundo: "#faf5fc" },
     lilas:    { nome: "Lilás",    cor: "#8e6cc9", fundo: "#f8f5fd" },
