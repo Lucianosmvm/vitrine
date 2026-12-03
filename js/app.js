@@ -122,7 +122,9 @@
     const novidades = vis.slice(-8).reverse();
     const promos = vis.filter(emPromo).slice(0, 6);
     let h = topo();
-    h += `<div class="banner ${l.banner ? "" : "sem-imagem"}" ${bg(l.banner)}><div class="txt"><h2>${esc(l.slogan || l.nome || "Bem-vindo!")}</h2>${l.slogan && l.nome ? `<p>${esc(l.nome)}</p>` : ""}</div></div>`;
+    // Com banner, o texto só aparece se houver frase (o banner costuma já trazer o nome da loja)
+    const txtBanner = l.slogan || !l.banner ? `<div class="txt"><h2>${esc(l.slogan || l.nome || "Bem-vindo!")}</h2>${l.slogan && l.nome && !l.banner ? `<p>${esc(l.nome)}</p>` : ""}</div>` : "";
+    h += `<div class="banner ${l.banner ? (txtBanner ? "" : "so-imagem") : "sem-imagem"}" ${bg(l.banner)}>${txtBanner}</div>`;
     h += `<div class="tela">`;
     if (cats.length) h += `<section class="secao">${cabecalhoSecao("Categorias", "categorias")}<div class="grade-cat">${cats.slice(0, 6).map(cardCategoria).join("")}</div></section>`;
     if (destaques.length) h += `<section class="secao"><div class="secao-topo"><h2 class="t-secao">${esc(l.cartaz?.titulo1 || "Destaques")}</h2></div><div class="linha-scroll">${destaques.map(p => `<button class="bolinha" data-abrir="${esc(p.id)}" ${bg(fotos(p)[0])} aria-label="${esc(p.nome)}">${fotos(p)[0] ? "" : icCat(p.categoria)}</button>`).join("")}</div></section>`;
