@@ -8,7 +8,7 @@
 <link rel="icon" href="img/icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=1">
+<link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
   <div class="barra-admin">
@@ -143,6 +143,26 @@
           <div><label for="lj-t2">Título da faixa 2</label><input id="lj-t2" type="text" placeholder="Ex: Mais produtos"></div>
         </div>
       </section>
+      <section class="caixa">
+        <h2>💠 Pix</h2>
+      <p class="ajuda" style="color:var(--suave);font-size:.85rem;margin:4px 0 0">O cliente paga pelo QR Code já com o valor do pedido. O dinheiro cai direto na sua conta, sem taxa do app. Confira o recebimento no app do banco antes de entregar.</p>
+      <label for="px-tipo">Tipo de chave Pix</label>
+      <select id="px-tipo">
+        <option value="celular">Celular</option>
+        <option value="cpf">CPF</option>
+        <option value="cnpj">CNPJ</option>
+        <option value="email">E-mail</option>
+        <option value="aleatoria">Chave aleatória</option>
+      </select>
+      <label for="px-chave">Chave Pix</label>
+      <input id="px-chave" type="text" autocapitalize="off" placeholder="Deixe vazio para não usar Pix">
+      <div class="linha">
+        <div><label for="px-nome">Nome do recebedor</label><input id="px-nome" type="text" placeholder="Como aparece no banco"></div>
+        <div><label for="px-cidade">Cidade</label><input id="px-cidade" type="text" placeholder="Ex: Porto Alegre"></div>
+      </div>
+      <button type="button" id="px-testar" class="btn sec" style="margin-top:12px;padding:9px 14px;font-size:.9rem">🧪 Gerar Pix de teste (R$ 0,01)</button>
+      <div id="px-teste" class="oculto" style="margin-top:10px;text-align:center"></div>
+      </section>
       <div class="salvar-fixo"><button id="lj-salvar" class="btn">Salvar e publicar dados da loja</button></div>
     </div>
 
@@ -189,7 +209,9 @@
 
   <div id="aviso" class="aviso"></div>
 
-  <script src="js/comum.js?v=1"></script>
-  <script src="js/admin.js?v=1"></script>
+  <script src="js/qrcode.js?v=2"></script>
+  <script src="js/pix.js?v=2"></script>
+  <script src="js/comum.js?v=2"></script>
+  <script src="js/admin.js?v=2"></script>
 </body>
 </html>
