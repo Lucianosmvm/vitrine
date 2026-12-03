@@ -8,7 +8,7 @@
 <link rel="icon" href="img/icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
   <div class="barra-admin">
@@ -195,10 +195,17 @@
       <label for="f-cartaz">Aparece no cartaz</label>
       <select id="f-cartaz"></select>
       <label class="check"><input id="f-esgotado" type="checkbox"> Esgotado (esconde do site e do cartaz)</label>
-      <label>Foto</label>
-      <input id="f-foto" type="file" accept="image/*">
-      <div class="preview-img" id="f-preview">🛍️</div>
-      <button type="button" id="f-tirar-foto" class="btn sec oculto" style="margin-top:8px;padding:8px 12px;font-size:.85rem">Remover foto</button>
+      <label>Fotos <small style="font-weight:400;color:var(--suave)">(até 6 · a primeira é a capa · toque ⭐ para trocar a capa)</small></label>
+      <div id="f-fotos" class="fotos-admin"></div>
+      <label id="f-foto-label" class="btn sec add-foto">📷 Adicionar fotos<input id="f-foto" type="file" accept="image/*" multiple hidden></label>
+
+      <details id="f-var-det" class="var-det">
+        <summary>🎨 Variações (tamanho, cor, sabor…) – opcional</summary>
+        <p class="ajuda">O cliente escolhe a opção antes de pôr no pedido. Na primeira variação, cada opção pode ter um <b>preço próprio</b> (deixe vazio para usar o preço do produto). Marque <b>esgot.</b> nas opções que acabaram.</p>
+        <div id="f-grupos"></div>
+        <button type="button" id="f-add-grupo" class="btn sec" style="margin-top:10px">＋ Adicionar variação</button>
+        <datalist id="sug-grupos"><option>Tamanho</option><option>Cor</option><option>Numeração</option><option>Sabor</option><option>Modelo</option><option>Estampa</option><option>Fragrância</option><option>Voltagem</option><option>Peso</option></datalist>
+      </details>
       <div class="acoes">
         <button type="submit" id="f-salvar" class="btn">Salvar e publicar</button>
         <button type="button" id="f-cancelar" class="btn sec">Cancelar</button>
@@ -209,9 +216,9 @@
 
   <div id="aviso" class="aviso"></div>
 
-  <script src="js/qrcode.js?v=2"></script>
-  <script src="js/pix.js?v=2"></script>
-  <script src="js/comum.js?v=2"></script>
-  <script src="js/admin.js?v=2"></script>
+  <script src="js/qrcode.js?v=3"></script>
+  <script src="js/pix.js?v=3"></script>
+  <script src="js/comum.js?v=3"></script>
+  <script src="js/admin.js?v=3"></script>
 </body>
 </html>

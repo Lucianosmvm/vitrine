@@ -63,8 +63,8 @@
   </div>
   <div id="palco"><div id="cartaz"></div></div>
 
-<script src="js/qrcode.js?v=1"></script>
-<script src="js/comum.js?v=1"></script>
+<script src="js/qrcode.js?v=3"></script>
+<script src="js/comum.js?v=3"></script>
 <script>
 (function () {
   const V = window.Vitrine, { esc, temPreco } = V;
@@ -84,6 +84,8 @@
       ${titulo ? `<h2>${esc(titulo)}</h2>` : ""}
       <div class="itens" style="grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(${linhas},1fr)">
         ${itens.map(p => {
+          const g0 = (p.opcoes || [])[0], pv = g0 ? g0.valores.filter(v => !v.esgotado).map(v => temPreco(v.preco) ? v.preco : p.preco).filter(temPreco) : [];
+          if (!temPreco(p.preco) && pv.length) p = { ...p, preco: Math.min(...pv) };
           const promo = precos && temPreco(p.preco) && temPreco(p.precoAntigo) && p.precoAntigo > p.preco;
           return `<div class="it">
             ${promo ? `<span class="promo">-${Math.round((1 - p.preco / p.precoAntigo) * 100)}%</span>` : ""}

@@ -189,3 +189,72 @@ input[type=file]::file-selector-button{border:none;background:var(--cor);color:#
 .btn.pix-btn{width:100%;margin-top:8px}
 .pix-recebedor{font-size:.8rem;color:#777;margin:8px 0 0}
 .sacola textarea.pix-copia{font-size:.7rem;min-height:0;margin-top:4px}
+
+/* ---------- Página do produto ---------- */
+.card[data-abrir]{cursor:pointer}
+.card .foto{position:relative}
+.n-fotos{position:absolute;right:5px;bottom:5px;background:rgba(0,0,0,.55);color:#fff;font-size:.62rem;font-weight:700;padding:2px 6px;border-radius:999px}
+.desc-op{font-size:.72rem;color:var(--cor-esc);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modal.detalhe{padding:0;position:relative}
+.d-fechar{position:absolute;top:10px;right:10px;z-index:3;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.d-galeria{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:var(--cor-clara);aspect-ratio:1/1;max-height:62vh;border-radius:20px 20px 0 0}
+.d-galeria::-webkit-scrollbar{display:none}
+.d-galeria .slide{flex:0 0 100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center}
+.d-galeria img{width:100%;height:100%;object-fit:cover}
+.d-galeria img.transparente{object-fit:contain;padding:16px}
+.d-galeria .sem{font-size:5rem}
+.d-mini{display:flex;gap:6px;padding:8px 16px 0;overflow-x:auto}
+.d-mini:empty{display:none}
+.d-mini button{flex:0 0 54px;height:54px;border:2px solid transparent;border-radius:10px;padding:0;overflow:hidden;background:var(--cor-clara);cursor:pointer}
+.d-mini button.ativa{border-color:var(--cor)}
+.d-mini img{width:100%;height:100%;object-fit:cover}
+.d-info{padding:14px 18px 20px}
+.d-info h2{margin:0;font-size:1.35rem;line-height:1.2}
+.d-precos{margin-top:6px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.d-preco{font-size:1.6rem;font-weight:800;color:var(--cor)}
+.d-a-partir{font-size:.85rem;color:var(--suave)}
+.d-desc{white-space:pre-line;color:#444;line-height:1.5;margin:10px 0 4px;font-size:.95rem}
+.grupo-op{margin-top:14px}
+.g-nome{font-weight:600;font-size:.9rem;margin-bottom:6px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.op{min-width:46px;border:1.5px solid #d6d6de;background:#fff;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.op small{font-weight:600;font-size:.68rem;color:var(--suave)}
+.op.sel{border-color:var(--cor);background:var(--cor);color:#fff}
+.op.sel small{color:rgba(255,255,255,.85)}
+.op:disabled{opacity:.45;text-decoration:line-through;cursor:not-allowed}
+.d-comprar{display:flex;gap:10px;align-items:center;margin-top:18px}
+.d-qtd button{width:36px;height:36px}
+.d-comprar .btn{flex:1}
+.btn.d-compartilhar{width:100%;margin-top:10px}
+.ls-var{color:var(--cor-esc)!important;font-weight:600}
+@media(min-width:760px){
+  .modal.detalhe{max-width:860px;display:grid;grid-template-columns:1fr 1fr}
+  .d-galeria{border-radius:20px 0 0 0;max-height:none;grid-row:1;grid-column:1}
+  .d-mini{grid-column:1;grid-row:2;padding:8px;align-self:start}
+  .d-info{grid-column:2;grid-row:1/3;padding:24px}
+  .modal-fundo .modal.detalhe{border-radius:20px}
+}
+
+/* ---------- Admin: fotos e variações ---------- */
+.fotos-admin{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.foto-admin{position:relative;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:var(--cor-clara);border:2px solid transparent;display:flex;align-items:center;justify-content:center;font-size:2rem}
+.foto-admin.capa{border-color:var(--cor)}
+.foto-admin img{width:100%;height:100%;object-fit:cover}
+.foto-admin button{position:absolute;top:4px;border:none;border-radius:50%;width:26px;height:26px;background:rgba(255,255,255,.92);cursor:pointer;font-size:.8rem;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.foto-admin button[data-capa]{left:4px}
+.foto-admin button.tirar{right:4px}
+.tag-capa{position:absolute;left:4px;bottom:4px;background:var(--cor);color:#fff;font-size:.62rem;font-weight:800;padding:1px 6px;border-radius:999px}
+.btn.add-foto{display:inline-block;margin-top:8px;padding:9px 14px;font-size:.9rem}
+.var-det{margin-top:16px;border:1px solid var(--cor-borda);border-radius:12px;padding:10px 12px}
+.var-det summary{font-weight:700;cursor:pointer}
+.grupo-admin{border-top:1px dashed var(--cor-borda);margin-top:12px;padding-top:10px}
+.ga-topo{display:flex;gap:8px}
+.ga-topo input{font-weight:700}
+.ga-topo button,.va button{border:none;background:var(--cor-clara);border-radius:8px;padding:0 10px;cursor:pointer}
+.va{display:flex;gap:6px;align-items:center;margin-top:6px}
+.va input[type=text]{padding:8px 10px;font-size:.95rem}
+.va .va-preco{max-width:84px}
+.va-esg{display:flex;align-items:center;gap:3px;font-size:.75rem;margin:0;white-space:nowrap;font-weight:600}
+.va-add{display:flex;gap:6px;margin-top:8px}
+.va-add input{font-size:.9rem;padding:8px 10px}
+.va-add .btn{padding:8px 12px;font-size:.85rem}

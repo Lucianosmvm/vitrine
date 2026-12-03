@@ -151,9 +151,10 @@
         <div class="item ${p.esgotado ? "esgotado" : ""}">
           <div class="mini">${p.imagem ? `<img src="${esc(urlImg(p.imagem))}" alt="">` : V.iconeCategoria(dados, p.categoria)}</div>
           <div class="txt"><b>${esc(p.nome)}${p.esgotado ? '<span class="selo">ESGOTADO</span>' : ""}</b>
-            <small>${temPreco(p.preco) ? moeda(p.preco) : "Consulte"}${temPreco(p.precoAntigo) ? " · promo" : ""}${p.descricao ? " · " + esc(p.descricao) : ""}</small></div>
+            <small>${temPreco(p.preco) ? moeda(p.preco) : "Consulte"}${temPreco(p.precoAntigo) ? " · promo" : ""}${(p.opcoes || []).length ? " · " + p.opcoes.map(g => g.valores.length + " " + esc(g.nome.toLowerCase())).join(", ") : ""}${(p.imagens || []).length > 1 ? " · " + p.imagens.length + " fotos" : ""}${p.descricao ? " · " + esc(p.descricao) : ""}</small></div>
           <div class="bts">
             <button data-esgotar="${esc(p.id)}" title="${p.esgotado ? "Voltar a vender" : "Marcar como esgotado"}">${p.esgotado ? "✅" : "🚫"}</button>
+            <button data-duplicar="${esc(p.id)}" title="Duplicar">📄</button>
             <button data-editar="${esc(p.id)}" title="Editar">✏️</button>
             <button data-excluir="${esc(p.id)}" title="Excluir">🗑️</button>
           </div>
@@ -168,49 +169,131 @@
     if (e.target.closest("[data-editar]")) abrirForm(ach("data-editar"));
     if (e.target.closest("[data-excluir]")) excluir(ach("data-excluir"));
     if (e.target.closest("[data-esgotar]")) alternarEsgotado(ach("data-esgotar"));
+    if (e.target.closest("[data-duplicar]")) duplicar(ach("data-duplicar"));
   };
 
-  let editando = null, fotoNova = null, removerFoto = false;
-  function abrirForm(p) {
-    editando = p || null; fotoNova = null; removerFoto = false;
-    $("form-titulo").textContent = p ? "Editar produto" : "Novo produto";
+  // ----- estado do formulário: fotos e variações -----
+  const MAX_FOTOS = 6;
+  const fotosDe = p => (p?.imagens && p.imagens.length) ? [...p.imagens] : (p?.imagem ? [p.imagem] : []);
+  let editando = null, fotosEst = [], gruposEst = [], duplicando = false;
+
+  function abrirForm(p, comoCopia) {
+    editando = comoCopia ? null : (p || null); duplicando = !!comoCopia; if (!comoCopia) origemCopia = null;
+    $("form-titulo").textContent = comoCopia ? "Novo produto (cópia)" : p ? "Editar produto" : "Novo produto";
     const cats = nomesCategorias();
     $("f-cat").innerHTML = cats.map(c => `<option>${esc(c)}</option>`).join("") + `<option value="__nova">＋ Nova categoria...</option>`;
     $("f-cat").value = p?.categoria || cats[0] || "__nova";
     const cz = dados.loja.cartaz || {};
     $("f-cartaz").innerHTML = `<option value="1">Faixa 1${cz.titulo1 ? " – " + esc(cz.titulo1) : ""}</option><option value="2">Faixa 2${cz.titulo2 ? " – " + esc(cz.titulo2) : ""}</option><option value="">Não mostrar no cartaz</option>`;
     $("f-cartaz").value = p ? String(p.cartaz ?? "1") : "1";
-    $("f-nome").value = p?.nome || "";
+    $("f-nome").value = p ? p.nome + (comoCopia ? " (cópia)" : "") : "";
     $("f-preco").value = temPreco(p?.preco) ? String(p.preco).replace(".", ",") : "";
     $("f-antigo").value = temPreco(p?.precoAntigo) ? String(p.precoAntigo).replace(".", ",") : "";
     $("f-desc").value = p?.descricao || "";
-    $("f-esgotado").checked = !!p?.esgotado;
+    $("f-esgotado").checked = !comoCopia && !!p?.esgotado;
     $("f-foto").value = "";
-    preview(p?.imagem ? urlImg(p.imagem) : null);
-    $("f-excluir").classList.toggle("oculto", !p);
+    fotosEst = fotosDe(p).map(c => ({ caminho: c }));
+    gruposEst = JSON.parse(JSON.stringify(p?.opcoes || [])).map(g => ({ nome: g.nome || "", valores: (g.valores || []).map(v => ({ nome: v.nome || "", preco: temPreco(v.preco) ? String(v.preco).replace(".", ",") : "", esgotado: !!v.esgotado })) }));
+    desenharFotos(); desenharGrupos();
+    $("f-var-det").open = gruposEst.length > 0;
+    $("f-excluir").classList.toggle("oculto", !editando);
     $("modal").classList.add("aberto");
+    $("form").scrollTop = 0;
   }
-  function preview(src) {
-    $("f-preview").innerHTML = src ? `<img src="${esc(src)}" alt="">` : (dados.loja.iconePadrao || "🛍️");
-    $("f-tirar-foto").classList.toggle("oculto", !src);
+  const duplicar = p => { if (p) { origemCopia = p.id; abrirForm(p, true); } };
+
+  function desenharFotos() {
+    $("f-fotos").innerHTML = fotosEst.map((f, i) => `
+      <div class="foto-admin ${i === 0 ? "capa" : ""}">
+        <img src="${esc(f.novo ? f.novo.url : urlImg(f.caminho))}" alt="">
+        ${i === 0 ? '<span class="tag-capa">capa</span>' : `<button type="button" data-capa="${i}" title="Usar como capa">⭐</button>`}
+        <button type="button" data-tirar="${i}" title="Remover" class="tirar">✕</button>
+      </div>`).join("") || `<div class="foto-admin vazia">${dados.loja.iconePadrao || "🛍️"}</div>`;
+    $("f-foto-label").classList.toggle("oculto", fotosEst.length >= MAX_FOTOS);
   }
+  $("f-fotos").onclick = e => {
+    const t = e.target.closest("[data-tirar]"), c = e.target.closest("[data-capa]");
+    if (t) fotosEst.splice(+t.dataset.tirar, 1);
+    if (c) { const [f] = fotosEst.splice(+c.dataset.capa, 1); fotosEst.unshift(f); }
+    desenharFotos();
+  };
+  $("f-foto").onchange = async e => {
+    const arqs = [...e.target.files].slice(0, MAX_FOTOS - fotosEst.length);
+    for (const a of arqs) {
+      try { const r = await reduzir(a, 1200, temAlfa(a)); r.alfa = temAlfa(a); fotosEst.push({ novo: r }); }
+      catch { aviso("Não consegui abrir uma das imagens. Tente JPG ou PNG.", true); }
+    }
+    $("f-foto").value = ""; desenharFotos();
+  };
+
+  // ----- variações -----
+  function desenharGrupos() {
+    $("f-grupos").innerHTML = gruposEst.map((g, gi) => `
+      <div class="grupo-admin" data-gi="${gi}">
+        <div class="ga-topo">
+          <input type="text" list="sug-grupos" placeholder="${gi === 0 ? "Ex: Tamanho" : "Ex: Cor"}" value="${esc(g.nome)}" data-campo="gnome">
+          <button type="button" data-acao="tirar-grupo" title="Remover variação">🗑️</button>
+        </div>
+        ${g.valores.map((v, vi) => `
+          <div class="va" data-vi="${vi}">
+            <input type="text" value="${esc(v.nome)}" placeholder="Opção" data-campo="vnome">
+            ${gi === 0 ? `<input type="text" inputmode="decimal" value="${esc(v.preco)}" placeholder="R$" data-campo="vpreco" class="va-preco">` : ""}
+            <label class="va-esg" title="Esgotado"><input type="checkbox" ${v.esgotado ? "checked" : ""} data-campo="vesg"> esgot.</label>
+            <button type="button" data-acao="tirar-valor" title="Remover opção">✕</button>
+          </div>`).join("")}
+        <div class="va-add">
+          <input type="text" placeholder="Digite as opções separadas por vírgula. Ex: P, M, G" data-campo="lote">
+          <button type="button" data-acao="add-valores" class="btn sec">Adicionar</button>
+        </div>
+      </div>`).join("");
+    $("f-add-grupo").classList.toggle("oculto", gruposEst.length >= 2);
+  }
+  $("f-add-grupo").onclick = () => { gruposEst.push({ nome: gruposEst.length ? "Cor" : "Tamanho", valores: [] }); desenharGrupos(); };
+  $("f-grupos").oninput = e => {
+    const gEl = e.target.closest("[data-gi]"); if (!gEl) return;
+    const g = gruposEst[+gEl.dataset.gi], vEl = e.target.closest("[data-vi]"), campo = e.target.dataset.campo;
+    if (campo === "gnome") g.nome = e.target.value;
+    if (vEl) {
+      const v = g.valores[+vEl.dataset.vi];
+      if (campo === "vnome") v.nome = e.target.value;
+      if (campo === "vpreco") v.preco = e.target.value;
+      if (campo === "vesg") v.esgotado = e.target.checked;
+    }
+  };
+  $("f-grupos").onchange = $("f-grupos").oninput;
+  $("f-grupos").onclick = e => {
+    const b = e.target.closest("[data-acao]"); if (!b) return;
+    const gi = +b.closest("[data-gi]").dataset.gi, g = gruposEst[gi];
+    if (b.dataset.acao === "tirar-grupo") gruposEst.splice(gi, 1);
+    if (b.dataset.acao === "tirar-valor") g.valores.splice(+b.closest("[data-vi]").dataset.vi, 1);
+    if (b.dataset.acao === "add-valores") {
+      const inp = b.closest(".va-add").querySelector("input");
+      inp.value.split(/[,;\n]+/).map(s => s.trim()).filter(Boolean)
+        .forEach(n => { if (!g.valores.some(v => v.nome.toLowerCase() === n.toLowerCase())) g.valores.push({ nome: n, preco: "", esgotado: false }); });
+    }
+    desenharGrupos();
+  };
+  $("f-grupos").addEventListener("keydown", e => {
+    if (e.key === "Enter" && e.target.dataset.campo === "lote") { e.preventDefault(); e.target.closest(".va-add").querySelector("button").click(); }
+  });
+
   const fecharForm = () => $("modal").classList.remove("aberto");
   $("novo").onclick = () => abrirForm(null);
   $("f-cancelar").onclick = fecharForm;
   $("modal").onclick = e => { if (e.target === $("modal")) fecharForm(); };
   $("f-excluir").onclick = () => { fecharForm(); excluir(editando); };
-  $("f-tirar-foto").onclick = () => { fotoNova = null; removerFoto = true; $("f-foto").value = ""; preview(null); };
   $("f-cat").onchange = () => {
     if ($("f-cat").value !== "__nova") return;
     const n = (prompt("Nome da nova categoria:") || "").trim();
     if (!n) { $("f-cat").selectedIndex = 0; return; }
     const op = document.createElement("option"); op.textContent = n; $("f-cat").insertBefore(op, $("f-cat").lastElementChild); $("f-cat").value = n;
   };
-  $("f-foto").onchange = async e => {
-    const a = e.target.files[0]; if (!a) return;
-    try { fotoNova = await reduzir(a, 900, temAlfa(a)); removerFoto = false; preview(fotoNova.url); }
-    catch { aviso("Não consegui abrir essa imagem. Tente outra (JPG ou PNG).", true); }
-  };
+
+  // Apaga do repositório as fotos que nenhum produto usa mais
+  function apagarSemUso(caminhos) {
+    const usadas = new Set(dados.produtos.flatMap(p => fotosDe(p)));
+    [...new Set(caminhos)].filter(c => c && !usadas.has(c)).forEach(apagarArquivo);
+  }
 
   $("form").onsubmit = async e => {
     e.preventDefault();
@@ -218,30 +301,60 @@
     const preco = lerPreco($("f-preco").value), precoAntigo = lerPreco($("f-antigo").value);
     if (!nome || !categoria || categoria === "__nova") return aviso("Preencha nome e categoria.", true);
     if (Number.isNaN(preco) || Number.isNaN(precoAntigo)) return aviso("Preço inválido. Use por exemplo 12,90", true);
+    // variações
+    const opcoes = [];
+    for (const [gi, g] of gruposEst.entries()) {
+      const valores = g.valores.filter(v => v.nome.trim()).map(v => {
+        const pv = gi === 0 ? lerPreco(v.preco) : null;
+        const o = { nome: v.nome.trim() };
+        if (temPreco(pv)) o.preco = pv;
+        if (Number.isNaN(pv)) o.erro = true;
+        if (v.esgotado) o.esgotado = true;
+        return o;
+      });
+      if (!valores.length) continue;
+      if (!g.nome.trim()) return aviso("Dê um nome para a variação (ex: Tamanho, Cor).", true);
+      if (valores.some(v => v.erro)) return aviso(`Preço inválido em "${g.nome}". Use por exemplo 12,90`, true);
+      opcoes.push({ nome: g.nome.trim(), valores });
+    }
+    if (opcoes.length === 2 && opcoes[0].nome.toLowerCase() === opcoes[1].nome.toLowerCase()) return aviso("As duas variações têm o mesmo nome.", true);
+
     const b = $("f-salvar"); b.disabled = true; b.textContent = "Publicando...";
     try {
       const id = editando?.id || "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-      const antiga = editando?.imagem || "";
-      let imagem = removerFoto ? "" : antiga;
-      if (fotoNova) { imagem = `img/produtos/${slug(nome) || "produto"}-${Date.now().toString(36)}.${fotoNova.ext}`; await enviarArquivo(imagem, fotoNova.url); }
-      const prod = { id, nome, categoria, descricao: $("f-desc").value.trim(), preco, precoAntigo, imagem, cartaz: $("f-cartaz").value };
+      const antigas = editando ? fotosDe(editando) : [];
+      const imagens = [];
+      for (const [i, f] of fotosEst.entries()) {
+        if (f.novo) {
+          b.textContent = `Enviando foto ${i + 1}...`;
+          const c = `img/produtos/${slug(nome) || "produto"}-${Date.now().toString(36)}${i}${f.novo.alfa ? "-t" : ""}.${f.novo.ext}`;
+          await enviarArquivo(c, f.novo.url); imagens.push(c);
+        } else imagens.push(f.caminho);
+      }
+      b.textContent = "Publicando...";
+      const prod = { id, nome, categoria, descricao: $("f-desc").value.trim(), preco, precoAntigo, imagem: imagens[0] || "", imagens, cartaz: $("f-cartaz").value };
+      if (opcoes.length) prod.opcoes = opcoes;
       if ($("f-esgotado").checked) prod.esgotado = true;
       await salvarDados(d => {
         const i = d.produtos.findIndex(p => p.id === id);
-        if (i >= 0) d.produtos[i] = prod; else d.produtos.push(prod);
+        if (i >= 0) d.produtos[i] = prod;
+        else if (duplicando && editandoOrigem()) d.produtos.splice(d.produtos.findIndex(p => p.id === editandoOrigem()) + 1, 0, prod);
+        else d.produtos.push(prod);
         if (!d.categorias.some(c => c.nome === categoria)) d.categorias.push({ nome: categoria, icone: "" });
       }, (editando ? "Edita: " : "Adiciona: ") + nome);
-      if (antiga && antiga !== imagem) apagarArquivo(antiga);
+      apagarSemUso(antigas.filter(c => !imagens.includes(c)));
       fecharForm(); desenharLista(); aviso("Publicado ✔ O site atualiza em ~1 minuto");
     } catch (err) { aviso("Erro: " + err.message, true); }
     b.disabled = false; b.textContent = "Salvar e publicar";
   };
+  let origemCopia = null;
+  const editandoOrigem = () => origemCopia;
   async function excluir(p) {
     if (!p || !confirm(`Excluir "${p.nome}"?`)) return;
     aviso("Excluindo...");
     try {
       await salvarDados(d => { d.produtos = d.produtos.filter(x => x.id !== p.id); }, "Remove: " + p.nome);
-      apagarArquivo(p.imagem); desenharLista(); aviso("Excluído ✔");
+      apagarSemUso(fotosDe(p)); desenharLista(); aviso("Excluído ✔");
     } catch (e) { aviso("Erro: " + e.message, true); }
   }
   async function alternarEsgotado(p) {
@@ -315,6 +428,7 @@
       await salvarDados(d => Object.assign(d.loja, { tema: ap.tema, fonte: ap.fonte, ramo: ap.ramo, iconePadrao: $("ap-icone").value.trim() || "🛍️", logo, banner }), "Atualiza aparência");
       if (antigos.logo && antigos.logo !== logo) apagarArquivo(antigos.logo);
       if (antigos.banner && antigos.banner !== banner) apagarArquivo(antigos.banner);
+      atualizarPrevia();
       abrirAparencia(); aviso("Aparência publicada ✔ O site atualiza em ~1 minuto");
     } catch (e) { aviso("Erro: " + e.message, true); }
     b.disabled = false; b.textContent = "Salvar e publicar aparência";
@@ -352,6 +466,7 @@
         pix: pixNovo.chave ? { ...pixNovo, chave: Pix.normalizarChave(pixNovo.chave, pixNovo.tipo) } : null,
         cartaz: { chamada: $("lj-chamada").value.trim(), titulo1: $("lj-t1").value.trim(), titulo2: $("lj-t2").value.trim() }
       }), "Atualiza dados da loja");
+      atualizarPrevia();
       $("titulo-admin").textContent = "⚙️ " + nome; aviso("Publicado ✔ O site atualiza em ~1 minuto");
     } catch (e) { aviso("Erro: " + e.message, true); }
     b.disabled = false; b.textContent = "Salvar e publicar dados da loja";
@@ -418,6 +533,33 @@
     } catch (e) { aviso("Erro: " + e.message, true); }
     b.disabled = false; b.textContent = "Salvar e publicar categorias";
   };
+
+
+  // ================= Prévia do link (WhatsApp, Instagram, Facebook) =================
+  // Atualiza as etiquetas do index.html para o link do site mostrar nome, frase e imagem da loja.
+  const escAttr = s => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  async function atualizarPrevia() {
+    try {
+      const l = dados.loja, base = location.origin + location.pathname.replace(/[^/]*$/, "");
+      const img = l.banner || l.logo || "img/icone.png";
+      const desc = l.slogan || "Veja nossos produtos e faça seu pedido pelo WhatsApp";
+      const bloco = `<!--PREVIA-->
+<meta name="description" content="${escAttr(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${escAttr(l.nome || "Catálogo")}">
+<meta property="og:description" content="${escAttr(desc)}">
+<meta property="og:image" content="${escAttr(base + img)}">
+<meta property="og:url" content="${escAttr(base)}">
+<!--/PREVIA-->`;
+      const j = await api(`index.html?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`, { cache: "no-store" });
+      const atual = textoB64(j.content);
+      if (!atual.includes("<!--PREVIA-->")) return;
+      let novo = atual.replace(/<!--PREVIA-->[\s\S]*?<!--\/PREVIA-->/, bloco)
+        .replace(/<title>[^<]*<\/title>/, `<title>${escAttr(l.nome || "Catálogo")}</title>`);
+      if (novo === atual) return;
+      await api("index.html", { method: "PUT", body: JSON.stringify({ message: "Atualiza prévia do link", content: b64Texto(novo), sha: j.sha, branch: cfg.branch }) });
+    } catch (e) { console.warn("Prévia do link não atualizada:", e.message); }
+  }
 
   // ================= Avisos e início =================
   let tA;

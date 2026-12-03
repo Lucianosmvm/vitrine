@@ -48,13 +48,48 @@
     },
     {
       "id": "ex2",
-      "nome": "Produto exemplo 2",
+      "nome": "Produto com variações",
       "categoria": "Novidades",
-      "descricao": "Coloque foto, preço e descrição",
+      "descricao": "Toque para ver: o cliente escolhe tamanho e cor antes de pedir",
       "preco": 49.9,
       "precoAntigo": null,
       "imagem": "",
-      "cartaz": "1"
+      "cartaz": "1",
+      "opcoes": [
+        {
+          "nome": "Tamanho",
+          "valores": [
+            {
+              "nome": "P"
+            },
+            {
+              "nome": "M"
+            },
+            {
+              "nome": "G"
+            },
+            {
+              "nome": "GG",
+              "preco": 54.9
+            }
+          ]
+        },
+        {
+          "nome": "Cor",
+          "valores": [
+            {
+              "nome": "Branco"
+            },
+            {
+              "nome": "Preto"
+            },
+            {
+              "nome": "Rosa",
+              "esgotado": true
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "ex3",
