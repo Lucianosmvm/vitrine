@@ -74,7 +74,7 @@
     if (!r.ok) {
       let msg = (await r.json().catch(() => ({}))).message || r.statusText;
       if (r.status === 401) msg = "Token inválido ou expirado.";
-      if (r.status === 403) msg = "O token não tem permissão de escrita (Contents: Read and write).";
+      if (r.status === 403) msg = `O token não pode gravar no repositório "${cfg.repo}". No GitHub, edite o token: em Repository access marque "${cfg.repo}" e em Contents escolha "Read and write".`;
       if (r.status === 404) msg = "Repositório ou arquivo não encontrado. Confira o repositório e se o token tem acesso a ele.";
       const e = new Error(msg); e.status = r.status; throw e;
     }
